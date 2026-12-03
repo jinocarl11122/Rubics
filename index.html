@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d16">
+  <meta name="description" content="RUBICS TIMER - Professional speedcubing timer.">
+  <title>RUBICS TIMER</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">R</div>
+      <div><b>RUBICS TIMER</b><small>SPEEDCUBING PLATFORM</small></div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active" data-page="timer">◷ <span>Timer</span></button>
+    <button class="nav" data-page="statistics">▥ <span>Statistics</span></button>
+    <button class="nav" data-page="history">◴ <span>Solve History</span></button>
+    <button class="nav" data-page="algorithms">⌘ <span>Algorithms</span></button>
+
+    <div class="nav-label">PUZZLES</div>
+    <div id="puzzleNav"></div>
+
+    <div class="sidebar-bottom">
+      <button class="nav" data-page="settings">⚙ <span>Settings</span></button>
+      <small>RUBICS TIMER · VERSION 1.0</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menuBtn" class="menu-btn">☰</button>
+      <div>
+        <div class="breadcrumb">RUBICS TIMER / <span id="breadcrumb">TIMER</span></div>
+        <h1 id="pageTitle">Timer</h1>
+      </div>
+      <div class="online"><i></i> LOCAL SESSION</div>
+    </header>
+
+    <section id="timerPage" class="page active">
+      <div class="timer-grid">
+        <div class="panel timer-panel">
+          <div class="heading">
+            <div><small>CURRENT PUZZLE</small><h2 id="currentPuzzle">3x3 Cube</h2></div>
+            <select id="puzzleSelect" aria-label="Select puzzle"></select>
+          </div>
+
+          <div class="scramble-box">
+            <div class="heading"><small>SCRAMBLE</small>
+              <button id="copyScramble" class="icon-btn" title="Copy scramble">▣</button>
+            </div>
+            <div id="scrambleText" class="scramble">Generating...</div>
+            <button id="newScramble" class="secondary">↻ New Scramble</button>
+          </div>
+
+          <div class="timer-area">
+            <div id="timerDisplay" class="timer">0.00</div>
+            <div id="timerHint" class="hint">PRESS SPACE OR HOLD START</div>
+          </div>
+
+          <div class="controls">
+            <button id="startButton" class="start-btn">START TIMER</button>
+            <button id="plusTwoButton" class="secondary" disabled>+2</button>
+            <button id="dnfButton" class="secondary danger" disabled>DNF</button>
+          </div>
+          <div class="timer-footer">
+            <span>SPACEBAR / TOUCH CONTROLS</span>
+            <label><input type="checkbox" id="inspectionToggle"> 15s Inspection</label>
+          </div>
+        </div>
+
+        <div class="side-stats">
+          <div class="panel stat"><small>SESSION SOLVES</small><strong id="sessionCount">0</strong><span>Current puzzle</span></div>
+          <div class="panel stat"><small>PERSONAL BEST</small><strong id="bestTime" class="green">--</strong><span>Single solve</span></div>
+          <div class="panel stat"><small>AVERAGE OF 5</small><strong id="ao5">--</strong><span>Latest 5 solves</span></div>
+          <div class="panel stat"><small>AVERAGE OF 12</small><strong id="ao12">--</strong><span>Latest 12 solves</span></div>
+        </div>
+      </div>
+
+      <div class="panel recent">
+        <div class="heading"><div><small>LATEST RECORDS</small><h3>Recent Solves</h3></div>
+          <button class="link-btn" data-goto="history">View all →</button>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>#</th><th>TIME</th><th>SCRAMBLE</th><th>DATE</th></tr></thead>
+          <tbody id="recentTable"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section id="statisticsPage" class="page">
+      <div class="intro"><small>PERFORMANCE ANALYSIS</small><h2>Your Statistics</h2><p>Track your solving performance.</p></div>
+      <div class="stats-grid">
+        <div class="panel stat"><small>TOTAL SOLVES</small><strong id="totalStat">0</strong></div>
+        <div class="panel stat"><small>BEST SINGLE</small><strong id="bestStat" class="green">--</strong></div>
+        <div class="panel stat"><small>WORST SINGLE</small><strong id="worstStat">--</strong></div>
+        <div class="panel stat"><small>OVERALL AVERAGE</small><strong id="averageStat">--</strong></div>
+        <div class="panel stat"><small>AVERAGE OF 5</small><strong id="statAo5">--</strong></div>
+        <div class="panel stat"><small>AVERAGE OF 12</small><strong id="statAo12">--</strong></div>
+      </div>
+      <div class="panel chart-panel"><small>PERFORMANCE</small><h3>Solve Progress</h3><canvas id="progressChart"></canvas></div>
+    </section>
+
+    <section id="historyPage" class="page">
+      <div class="intro"><small>SESSION MANAGEMENT</small><h2>Solve History</h2><p>Review and manage your solve records.</p></div>
+      <div class="panel">
+        <div class="heading"><h3>All Solves</h3>
+          <div class="actions">
+            <button id="exportCSV" class="secondary">Export CSV</button>
+            <button id="clearHistory" class="secondary danger">Clear History</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>#</th><th>TIME</th><th>SCRAMBLE</th><th>DATE</th><th>ACTION</th></tr></thead>
+          <tbody id="historyTable"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section id="algorithmsPage" class="page">
+      <div class="intro"><small>LEARNING CENTER</small><h2>Algorithm Library</h2><p>Explore popular speedcubing methods.</p></div>
+      <div class="panel">
+        <div id="algorithmTabs" class="algorithm-tabs"></div>
+        <div id="algorithmContent"></div>
+      </div>
+      <div class="panel notation">
+        <h3>Cube Notation</h3>
+        <div class="notation-grid">
+          <div><b>R / L</b><span>Right / Left</span></div>
+          <div><b>U / D</b><span>Up / Down</span></div>
+          <div><b>F / B</b><span>Front / Back</span></div>
+          <div><b>'</b><span>Counterclockwise</span></div>
+          <div><b>2</b><span>180-degree turn</span></div>
+          <div><b>w</b><span>Wide move</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="settingsPage" class="page">
+      <div class="intro"><small>PERSONALIZATION</small><h2>Settings</h2><p>Customize your timer experience.</p></div>
+      <div class="panel settings">
+        <div class="setting"><div><b>Accent Color</b><span>Change interface highlight.</span></div><input type="color" id="accentColor" value="#b8f36b"></div>
+        <div class="setting"><div><b>Background Image</b><span>Upload your own background.</span></div><input type="file" id="backgroundUpload" accept="image/*"></div>
+        <div class="setting"><div><b>Background Opacity</b><span>Adjust image visibility.</span></div><input type="range" id="backgroundOpacity" min="0" max="100" value="20"></div>
+        <div class="setting"><div><b>Timer Font Size</b><span>Adjust timer size.</span></div><input type="range" id="timerFontSize" min="60" max="150" value="100"></div>
+        <div class="setting"><div><b>Inspection</b><span>Enable 15-second inspection.</span></div><input type="checkbox" id="settingsInspection"></div>
+        <div class="setting"><div><b>Sound Effects</b><span>Timer start and stop sounds.</span></div><input type="checkbox" id="soundToggle"></div>
+        <div class="setting"><div><b>Reset Appearance</b><span>Restore default appearance.</span></div><button id="resetAppearance" class="secondary">Reset</button></div>
+      </div>
+    </section>
+
+    <footer><span>RUBICS TIMER</span><span>BUILT FOR SPEEDCUBERS</span></footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+                             </html>
+                             
