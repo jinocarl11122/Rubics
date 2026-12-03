@@ -213,4 +213,57 @@ footer{
   .setting{align-items:flex-start;flex-wrap:wrap}
   .setting input{margin-left:auto}
   .actions{justify-content:flex-end}
-                      }
+}
+
+/* RUBICS TIMER - BACKGROUND AND MOBILE FIX */
+
+body {
+  background-image:
+    linear-gradient(
+      rgba(9,13,22,var(--overlay,.65)),
+      rgba(9,13,22,var(--overlay,.65))
+    ),
+    var(--custom-bg,none) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+
+button,
+input,
+select {
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.start-btn {
+  min-height: 48px;
+}
+
+input[type="file"] {
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.sidebar {
+  pointer-events: auto;
+}
+
+@media(max-width:700px) {
+  .sidebar.open {
+    box-shadow: 15px 0 40px rgba(0,0,0,.5);
+  }
+
+  .start-btn,
+  .secondary {
+    min-height: 45px;
+  }
+
+  .timer-display {
+    user-select: none;
+  }
+}
